@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#060608">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jack Sarl">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icone-192.png">
+<title>Suivi de commande · Jack Sarl</title>
+<meta name="claude:search" content="Page d'accueil protégée, installable comme application, d'un suivi logistique de commande, en français. Le visiteur saisit un code d'entrée pour ouvrir le tableau de bord de suivi, dont tout le contenu est chiffré. Thème sombre avec un panneau en verre translucide façon iOS, logo et vague rouge du fournisseur.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style id="gate-css">
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:#060608;color:#f5f5f7;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+#gate{min-height:100dvh;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
+#gate::before{content:"";position:fixed;inset:-10%;z-index:0;pointer-events:none;background:
+  radial-gradient(40% 35% at 85% 8%,rgba(195,8,14,.6),transparent 70%),
+  radial-gradient(35% 30% at 10% 70%,rgba(255,69,58,.2),transparent 70%),
+  radial-gradient(45% 40% at 70% 95%,rgba(120,10,20,.4),transparent 70%),#060608}
+#gate svg.wave{position:fixed;top:0;right:0;width:min(55vw,520px);height:120px;z-index:0}
+.panel{position:relative;z-index:1;width:min(420px,100%);padding:32px 26px;border-radius:30px;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);text-align:center}
+.panel img{height:64px;background:rgba(255,255,255,.94);border-radius:16px;padding:8px 14px}
+h1{font:800 26px/1.15 Montserrat,sans-serif;margin:22px 0 6px}
+.panel p{color:rgba(235,235,245,.65);margin:0 0 22px;font-size:15px}
+form{display:grid;gap:12px}
+input{min-height:54px;font:600 22px Inter,sans-serif;letter-spacing:.3em;text-align:center;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:0 14px}
+input:focus{outline:2px solid #ff453a;outline-offset:2px}
+button{min-height:52px;border:0;border-radius:16px;background:#ff453a;color:#fff;font:600 17px Inter,sans-serif;cursor:pointer}
+button:disabled{opacity:.6;cursor:progress}
+.err{min-height:1.4em;margin:12px 0 0;color:#ff6961;font-size:14px}
+.inst{margin-top:18px;text-align:left;font-size:14px;color:rgba(235,235,245,.7)}
+.inst[hidden]{display:none}
+.inst button{width:100%;min-height:48px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:15px}
+.inst summary{cursor:pointer;text-align:center;color:#fff;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;list-style:none}
+.inst summary::-webkit-details-marker{display:none}
+.inst ol{margin:8px 0 0;padding-left:20px}.inst li{margin-bottom:6px}.inst b{color:#fff}
+.foot{margin-top:18px;font-size:13px;color:rgba(235,235,245,.45)}
+</style>
+</head>
+<body>
+<div id="gate">
+  <svg class="wave" viewBox="0 0 420 120" preserveAspectRatio="none" aria-hidden="true"><path d="M90 0H420V120C330 75 200 85 140 38C115 18 100 8 90 0Z" fill="#c3080e"/></svg>
+  <div class="panel">
+    <img src="logo-jack-sarl.png" alt="Jack Sarl">
+    <h1>Suivi de commande</h1>
+    <p>Espace réservé aux clients de Jack Sarl. Saisissez votre numéro client et votre code d'accès.</p>
+    <form id="f" autocomplete="off">
+      <input type="text" id="num" aria-label="Numéro client" placeholder="N° client" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" style="letter-spacing:.12em" required><input type="password" id="code" inputmode="numeric" aria-label="Code d'accès" placeholder="••••••" autocomplete="off" required>
+      <button type="submit" id="go">Accéder à mes commandes</button>
+    </form>
+    <p class="err" id="err" role="alert"></p>
+    <div class="inst" id="inst">
+      <button type="button" id="instBtn" hidden>Installer l'application</button>
+      <details id="instAide">
+        <summary>Installer l'application sur mon téléphone</summary>
+        <p style="margin:6px 0 4px"><b>Sur iPhone</b> (Safari) :</p>
+        <ol><li>Touchez le bouton <b>Partager</b> (carré avec une flèche vers le haut).</li><li>Choisissez <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li></ol>
+        <p style="margin:10px 0 4px"><b>Sur Android</b> (Chrome) :</p>
+        <ol><li>Touchez le menu <b>⋮</b> en haut à droite.</li><li>Choisissez <b>Installer l'application</b> (ou <b>Ajouter à l'écran d'accueil</b>).</li></ol>
+        <p style="margin:10px 0 0">L'icône Jack Sarl apparaît ensuite sur votre écran d'accueil, et le suivi s'ouvre en plein écran.</p>
+      </details>
+    </div>
+    <div class="foot">Jack Sarl · RCCM CD/BKV/RCCM/21-B-00054</div>
+  </div>
+</div>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const ub = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const SK = "jk:" + location.pathname;
+  const mem = { get: k => { try { return sessionStorage.getItem(SK + k); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? sessionStorage.removeItem(SK + k) : sessionStorage.setItem(SK + k, v); } catch (e) {} } };
+  const AVEC_NUM = true;
+  let racine = "";
+  const locks = {};
+  const getLock = base => locks[base] || (locks[base] = fetch(racine + base + "verrou.json").then(r => { if (r.status === 404) throw new Error("code"); if (!r.ok) throw new Error("net"); return r.json(); }).catch(e => { delete locks[base]; throw e; }));
+  if (!AVEC_NUM) getLock("").catch(() => {});
+  /* Ouvre un paquet chiffré (base = dossier, "" pour cette page) et l'affiche à la place de la page. */
+  /* Clé de déchiffrement dérivée du code : non extractible, elle ne peut pas être relue ni recopiée hors du navigateur. */
+  const derive = async (L, code) => {
+    const raw = await crypto.subtle.importKey("raw", new TextEncoder().encode(String(code).trim()), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt: ub(L.salt), iterations: L.iter, hash: "SHA-256" }, raw, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  };
+  const ouvrir = async (base, secret) => {
+    if (!crypto.subtle) throw new Error("nocrypto");
+    const L = await getLock(base);
+    const key = typeof secret === "string" ? await derive(L, secret) : secret;
+    let plain;
+    try { plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: ub(L.iv) }, key, ub(L.ct)); } catch (e) { throw new Error("code"); }
+    const P = JSON.parse(new TextDecoder().decode(plain));
+    let html = P.html;
+    for (const [path, [mime, data]] of Object.entries(P.media || {})) html = html.split(path).join(URL.createObjectURL(new Blob([ub(data)], { type: mime })));
+    const cache = {};
+    /* Vidéo : fichier binaire chiffré (12 octets d'IV puis le contenu), téléchargé avec suivi du pourcentage. */
+    window.loadMedia = (path, prog) => cache[path] || (cache[path] = (async () => {
+      let r;
+      try { r = await fetch(racine + base + P.videos[path]); } catch (e) { throw new Error("reseau"); }
+      if (r.status === 404) throw new Error("maj");
+      if (!r.ok) throw new Error("http" + r.status);
+      const total = +r.headers.get("content-length") || 0;
+      let buf;
+      if (r.body && r.body.getReader) {
+        const rd = r.body.getReader(), morceaux = []; let n = 0;
+        try { for (;;) { const { done, value } = await rd.read(); if (done) break; morceaux.push(value); n += value.length; if (prog && total) prog(Math.min(1, n / total)); } } catch (e) { throw new Error("coupure"); }
+        buf = new Uint8Array(n); let o = 0; for (const m of morceaux) { buf.set(m, o); o += m.length; }
+      } else buf = new Uint8Array(await r.arrayBuffer());
+      let b;
+      try {
+        const vk = P.vk ? await crypto.subtle.importKey("raw", Uint8Array.from(atob(P.vk), c => c.charCodeAt(0)), "AES-GCM", false, ["decrypt"]) : key;
+        b = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.subarray(0, 12) }, vk, buf.subarray(12));
+      } catch (e) { throw new Error("lecture"); }
+      return URL.createObjectURL(new Blob([b], { type: "video/mp4" }));
+    })().catch(e => { delete cache[path]; throw e; }));
+    window.FIN_ENC = P.fin;
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    document.querySelectorAll("#gate-css,style[data-jk]").forEach(n => n.remove());
+    document.title = doc.title;
+    doc.head.querySelectorAll("style").forEach(s => { const n = s.cloneNode(true); n.dataset.jk = ""; document.head.appendChild(n); });
+    const scripts = [...doc.body.querySelectorAll("script")];
+    scripts.forEach(s => s.remove());
+    document.body.innerHTML = doc.body.innerHTML;
+    document.body.style.paddingTop = "0";
+    /* Barre d'accès : fil d'Ariane à gauche, déconnexion à droite (présente sur la liste et sur chaque suivi). */
+    const rp = base ? window.JK.repere : null;
+    const nav = document.createElement("nav");
+    nav.setAttribute("aria-label", "Fil d'Ariane");
+    nav.style.cssText = "position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:rgba(13,14,16,.94);border-bottom:1px solid #2c2e33;font:600 13px Inter,system-ui,sans-serif;color:#e9eaec" + (rp ? ";border-top:4px solid " + rp.teinte : "");
+    const fil = document.createElement("div");
+    fil.style.cssText = "display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden";
+    const lien = document.createElement("button");
+    lien.type = "button"; lien.textContent = base ? "‹ Mes commandes" : "Mes commandes";
+    lien.style.cssText = "all:unset;font:inherit;color:" + (base ? "#e9eaec" : "#9a9da4") + ";padding:8px 0;" + (base ? "cursor:pointer;text-decoration:underline;text-underline-offset:3px" : "");
+    if (base) lien.addEventListener("click", retour);
+    fil.appendChild(lien);
+    if (base) { const ici = document.createElement("span"); ici.style.cssText = "color:#9a9da4;overflow:hidden;text-overflow:ellipsis"; ici.textContent = "› " + (rp ? rp.nom : "Commande"); ici.setAttribute("aria-current", "page"); fil.appendChild(ici); }
+    const out = document.createElement("button");
+    out.type = "button"; out.textContent = "Déconnexion"; out.setAttribute("aria-label", "Se déconnecter");
+    out.style.cssText = "all:unset;font:inherit;cursor:pointer;flex:none;padding:7px 12px;border:1px solid #3a3d43;border-radius:8px;color:#e9eaec";
+    out.addEventListener("click", () => deconnecter("Vous êtes déconnecté."));
+    nav.append(fil, out);
+    document.body.prepend(nav);
+    /* le bouton « retour » du téléphone ramène du suivi à la liste, sans quitter le site */
+    if (base) { enSuivi = true; if (!(history.state && history.state.jk)) history.pushState({ jk: "commande" }, ""); }
+    /* les scripts du paquet sont exécutés ensemble dans un bloc : leurs constantes ne restent pas globales, la page peut donc être réaffichée sans rechargement */
+    { const n = document.createElement("script"); n.textContent = "{\n" + scripts.map(s => s.textContent).join("\n;\n") + "\n}"; document.body.appendChild(n); }
+    window.scrollTo(0, 0);
+  };
+  /* Session (audit sécurité, point 5) : le code d'accès n'est JAMAIS conservé. Après l'entrée, seule la clé dérivée non extractible
+     est gardée dans le navigateur (IndexedDB), sous un identifiant de session propre à l'onglet. Elle est effacée à la déconnexion,
+     à l'expiration (30 min sans activité), après 10 min en arrière-plan, et la déconnexion ferme aussi les autres onglets. */
+  const DUREE = 30 * 60 * 1000, FOND = 10 * 60 * 1000;
+  const EXPIRE = "Session expirée après 30 minutes sans activité. Saisissez à nouveau vos identifiants.";
+  const bd = () => new Promise((ok, ko) => { const r = indexedDB.open("jk-session", 1); r.onupgradeneeded = () => r.result.createObjectStore("s"); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+  /* aucune opération sur la base ne peut bloquer la page : au-delà de 3 s, elle est considérée comme échouée */
+  const tx = (mode, f) => Promise.race([tx0(mode, f), new Promise((_, ko) => setTimeout(() => ko(new Error("bd")), 3000))]);
+  const tx0 = async (mode, f) => { const d = await bd(); return new Promise((ok, ko) => { const t = d.transaction("s", mode); const q = f(t.objectStore("s")); t.oncomplete = () => { d.close(); ok(q && q.result); }; t.onerror = t.onabort = () => { d.close(); ko(t.error); }; }); };
+  const sLire = id => tx("readonly", o => o.get(SK + id)).catch(() => null);
+  const sEcrire = (id, v) => tx("readwrite", o => o.put(v, SK + id));
+  /* tout = true : efface les sessions de tous les onglets de cette page ; sinon seulement celle-ci et celles de plus de 12 h */
+  const sEffacer = (id, tout) => tx("readwrite", o => { const c = o.openCursor(); c.onsuccess = () => { const k = c.result; if (!k) return; if (String(k.key).startsWith(SK) && (tout || k.key === SK + id || Date.now() - (k.value.t || 0) > 432e5)) k.delete(); k.continue(); }; }).catch(() => {});
+  const canal = "BroadcastChannel" in window ? new BroadcastChannel("jk-session:" + location.pathname) : null;
+  const deconnecter = async (msg, tous = true) => {
+    const id = mem.get("sid");
+    ["sid", "open", "t", "h"].forEach(k => mem.set(k, null)); mem.set("msg", msg || null);
+    enSuivi = false; cleMem = null;
+    if (tous && canal) { try { canal.postMessage("fin"); } catch (e) {} }
+    /* l'effacement de la clé ne doit jamais retarder le retour à l'accueil : sur iPhone, la base du navigateur peut ne pas répondre */
+    await Promise.race([sEffacer(id, tous), new Promise(ok => setTimeout(ok, 700))]);
+    try { if (history.state && history.state.jk) history.replaceState(null, ""); } catch (e) {}
+    /* retour à la page d'accueil par une navigation neuve (plus sûr qu'un simple rechargement sur iPhone) */
+    location.replace(location.pathname + "?d=" + Date.now().toString(36));
+  };
+  /* page ressortie du cache du navigateur (bouton retour après une déconnexion) : on repart de l'accueil */
+  addEventListener("pageshow", e => { if (e.persisted && !mem.get("sid") && document.querySelector('nav[aria-label="Fil d\'Ariane"]')) location.replace(location.pathname); });
+  if (canal) canal.onmessage = e => { if (e.data === "fin" && mem.get("sid")) deconnecter("Vous avez été déconnecté depuis un autre onglet.", false); };
+  /* Retour à la liste. Avec une session mémorisée, la page est rechargée et la session reprise. Si le navigateur a refusé
+     de mémoriser la session (navigation privée, page intégrée), la liste est réaffichée sur place avec la clé gardée en mémoire. */
+  let enSuivi = false, cleMem = null;
+  const versListe = async () => {
+    mem.set("open", null);
+    if (mem.get("sid") || !cleMem) { location.reload(); return; }
+    enSuivi = false;
+    try { await ouvrir("", cleMem); } catch (e) { location.reload(); }
+  };
+  const retour = () => { if (history.state && history.state.jk) history.back(); else versListe(); };
+  addEventListener("popstate", () => { if (enSuivi) versListe(); });
+  let vu = 0;
+  const actif = () => { const n = Date.now(); if (n - vu > 15000 && mem.get("sid")) { vu = n; mem.set("t", String(n)); } };
+  /* "timeupdate" : une vidéo en cours de lecture compte comme une activité, la session n'expire pas pendant qu'on la regarde */
+  ["click", "keydown", "touchstart", "scroll", "timeupdate"].forEach(e => addEventListener(e, actif, { passive: true, capture: true }));
+  const lecture = () => [...document.querySelectorAll("video")].some(v => !v.paused && !v.ended);
+  setInterval(() => { if (mem.get("sid") && !lecture() && Date.now() - (+mem.get("t") || 0) > DUREE) deconnecter(EXPIRE, false); }, 20000);
+  /* verrouillage après un passage prolongé en arrière-plan (autre application, écran éteint) */
+  document.addEventListener("visibilitychange", () => {
+    if (!mem.get("sid")) return;
+    if (document.hidden) { if (!lecture()) mem.set("h", String(Date.now())); }
+    else { const h = +mem.get("h") || 0; mem.set("h", null); if (h && Date.now() - h > FOND) deconnecter("Session verrouillée après 10 minutes en arrière-plan. Saisissez à nouveau vos identifiants.", false); }
+  });
+  if (/[?&]d=/.test(location.search)) { try { history.replaceState(history.state, "", location.pathname); } catch (e) {} }
+  window.JK = { ouvrir, mem, deconnecter };
+  /* Numéro client → dossier au nom illisible (le nom du client n'apparaît nulle part). */
+  const normNum = v => { let n = String(v).toUpperCase().replace(/[^A-Z0-9]/g, ""); if (/^[0-9]+$/.test(n)) n = "JK" + n; return n; };
+  const dossier = async num => { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("jacksarl-suivi:" + num)); return "c/" + [...new Uint8Array(h)].slice(0, 12).map(b => b.toString(16).padStart(2, "0")).join("") + "/"; };
+  const entrer = async (code, num) => {
+    const btn = $("go"); btn.disabled = true; btn.textContent = "Ouverture…"; $("err").textContent = "";
+    try {
+      if (AVEC_NUM) { if (!crypto.subtle) throw new Error("nocrypto"); num = normNum(num); racine = await dossier(num); }
+      const cle = await derive(await getLock(""), code);
+      await ouvrir("", cle); cleMem = cle;
+      $("code") && ($("code").value = "");
+      /* on mémorise la clé non extractible (pas le code) pour pouvoir recharger la page sans redemander les identifiants */
+      const sid = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
+      try { await sEcrire(sid, { racine, cle, t: Date.now() }); mem.set("sid", sid); mem.set("t", String(Date.now())); } catch (e) {}
+    } catch (e) {
+      mem.set("sid", null); racine = "";
+      $("err").textContent = e.message === "code" ? (AVEC_NUM ? "Numéro client ou code incorrect." : "Code incorrect.") : e.message === "nocrypto" ? "Votre navigateur ne permet pas d'ouvrir cette page." : "Connexion impossible, réessayez.";
+      btn.disabled = false; btn.textContent = "Accéder à mes commandes";
+      $("code").select();
+    }
+  };
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (standalone) $("inst").hidden = true;
+  let promptEv = null;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); promptEv = e; $("instBtn").hidden = false; });
+  $("instBtn").addEventListener("click", async () => { if (!promptEv) return; promptEv.prompt(); try { await promptEv.userChoice; } catch (e) {} promptEv = null; $("instBtn").hidden = true; });
+  addEventListener("appinstalled", () => { $("inst").hidden = true; });
+  if ("serviceWorker" in navigator && window.top === window && (location.protocol === "https:" || location.hostname === "localhost")) { const avait = !!navigator.serviceWorker.controller; let fait = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if (avait && !fait && !mem.get("sid")) { fait = true; location.reload(); } }); navigator.serviceWorker.register("sw.js").then(r => r.update()).catch(() => {}); }
+  $("f").addEventListener("submit", ev => { ev.preventDefault(); entrer($("code").value.trim(), AVEC_NUM ? $("num").value : ""); });
+  /* Reprise après rechargement : on retrouve la clé de la session de cet onglet, si elle n'a pas expiré. */
+  (async () => {
+    const sid = mem.get("sid");
+    const hf = +mem.get("h") || 0;
+    if (sid && (Date.now() - (+mem.get("t") || 0) > DUREE || (hf && Date.now() - hf > FOND))) { ["sid", "open", "t", "h"].forEach(k => mem.set(k, null)); mem.set("msg", EXPIRE); await sEffacer(sid, false); }
+    else sEffacer("", false);
+    mem.set("h", null);
+    const msg = mem.get("msg"); if (msg) { $("err").textContent = msg; mem.set("msg", null); }
+    if (!mem.get("sid")) return;
+    const btn = $("go"); btn.disabled = true; btn.textContent = "Ouverture…";
+    try {
+      const rec = await sLire(mem.get("sid"));
+      if (!rec || !rec.cle) throw new Error("code");
+      racine = rec.racine || "";
+      await ouvrir("", rec.cle); cleMem = rec.cle;
+    } catch (e) {
+      racine = "";
+      btn.disabled = false; btn.textContent = "Accéder à mes commandes";
+      if (e.message === "code") { const id = mem.get("sid"); ["sid", "open", "t"].forEach(k => mem.set(k, null)); sEffacer(id, false); $("err").textContent = "Vos accès ont été mis à jour. Saisissez à nouveau vos identifiants."; }
+      else $("err").textContent = "Connexion impossible. Vérifiez votre réseau puis rechargez la page.";
+    }
+  })();
+}
+</script>
+</body>
+</html>
