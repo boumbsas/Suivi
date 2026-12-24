@@ -1,5 +1,5 @@
 /* Service worker Jack Sarl : la page et les données chiffrées sont toujours prises en ligne d'abord (mise à jour immédiate) ; le cache ne sert que hors connexion. */
-const V = "jk-20261221221802";
+const V = "jk-20261224091827";
 const SHELL = ["./", "index.html", "logo-jack-sarl.png", "manifest.webmanifest", "icone-192.png", "icone-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
